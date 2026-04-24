@@ -1,0 +1,155 @@
+.timetable-page { max-width: 1200px; margin: 0 auto; }
+
+.timetable-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ── Day Picker ── */
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.3rem;
+  border: 1px solid rgba(176,107,255,0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(22, 17, 45, 0.6);
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: var(--transition-bounce);
+}
+.day-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--purple);
+  background: var(--purple-soft);
+  box-shadow: 0 0 15px rgba(176,107,255,0.3);
+}
+.day-btn.active {
+  background: var(--grad-sakura);
+  border-color: transparent;
+  color: white;
+  box-shadow: var(--glow-sakura);
+  transform: translateY(-2px);
+}
+
+.day-short { font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); }
+.day-btn.active .day-short { color: white; }
+.day-count {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0 0.4rem;
+  margin-top: 0.2rem;
+  border-radius: var(--radius-full);
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+.day-btn.active .day-count { background: rgba(255,255,255,0.3); color: white; }
+
+/* ── Day Schedule Card ── */
+.day-schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.day-schedule-header h3 { font-size: 1rem; font-weight: 800; color: var(--text-primary); }
+
+.day-classes { display: flex; flex-direction: column; gap: 0.65rem; }
+
+.class-block {
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  padding: 0.8rem 1rem;
+  position: relative;
+  transition: var(--transition);
+  background: rgba(22,17,45,0.6) !important; /* override inline bg, use border for color */
+}
+.class-block:hover {
+  transform: translateX(5px);
+  box-shadow: 0 0 20px rgba(176,107,255,0.2);
+}
+
+.class-time { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.15rem; font-family: var(--font-accent); }
+.class-name { font-size: 0.97rem; font-weight: 800; }
+.class-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+.class-actions {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.3rem;
+  opacity: 0;
+  transition: var(--transition);
+}
+.class-block:hover .class-actions { opacity: 1; }
+
+/* ── Weekly Grid ── */
+.week-grid { overflow-x: auto; font-size: 0.78rem; }
+
+.week-grid-header {
+  display: grid;
+  grid-template-columns: 75px repeat(7, 1fr);
+  margin-bottom: 0.3rem;
+}
+.day-header { text-align: center; font-weight: 800; color: var(--text-secondary); padding: 0.4rem; font-size: 0.75rem; }
+
+.week-row {
+  display: grid;
+  grid-template-columns: 75px repeat(7, 1fr);
+  height: 36px;
+  border-bottom: 1px solid rgba(176,107,255,0.06);
+}
+.hour-label {
+  display: flex;
+  align-items: center;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+.week-cell {
+  border: 1px solid rgba(176,107,255,0.06);
+  border-radius: 4px;
+  margin: 1px;
+  transition: background 0.2s;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+  background: rgba(176,107,255,0.02);
+}
+.week-cell:hover { background: rgba(176,107,255,0.08); }
+
+/* ── Color Picker ── */
+.color-picker { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.color-swatch {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-bounce);
+  border: 2px solid;
+}
+.color-swatch:hover { transform: scale(1.2); }
+.color-swatch.selected {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 3px rgba(176,107,255,0.5), 0 0 15px rgba(176,107,255,0.4);
+}
+
+@media (max-width: 1000px) {
+  .timetable-layout { grid-template-columns: 1fr; }
+  .timetable-right { display: none; }
+}
+@media (max-width: 600px) {
+  .day-picker { grid-template-columns: repeat(4, 1fr); }
+}

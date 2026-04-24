@@ -1,0 +1,233 @@
+.pomodoro-page { max-width: 1100px; margin: 0 auto; }
+
+.pomodoro-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ── Timer Card ── */
+.timer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.5rem 2rem;
+}
+
+/* ── Mode Selector ── */
+.mode-selector {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(176, 107, 255, 0.08);
+  padding: 0.4rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(176,107,255,0.2);
+}
+
+.mode-btn {
+  padding: 0.55rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: var(--transition-bounce);
+}
+
+.mode-btn.active {
+  background: var(--grad-sakura);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 20px var(--sakura-glow);
+  transform: scale(1.06);
+}
+
+.mode-btn:not(.active):hover {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-color: rgba(176,107,255,0.3);
+}
+
+/* ── Ring Timer ── */
+.timer-ring-wrap {
+  position: relative;
+  width: 290px;
+  height: 290px;
+}
+
+.timer-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 30px rgba(176,107,255,0.3));
+}
+
+.timer-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.timer-mode-emoji {
+  font-size: 2rem;
+  animation: bounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(255,110,176,0.8));
+}
+
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 4px;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(176,107,255,0.6), 0 0 60px rgba(255,110,176,0.3);
+}
+
+.timer-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: var(--font-main);
+}
+
+/* ── Controls ── */
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-lg {
+  padding: 0.9rem 2.5rem;
+  font-size: 1rem;
+  min-width: 150px;
+}
+
+/* ── Custom Duration ── */
+.custom-duration {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 290px;
+}
+.custom-duration input { flex: 1; text-align: center; }
+
+/* ── Pomodoro Side Cards ── */
+.pomodoro-side { display: flex; flex-direction: column; gap: 1.2rem; }
+
+/* ── Stats ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.stat-item {
+  background: rgba(176,107,255,0.08);
+  border: 1px solid rgba(176,107,255,0.15);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  text-align: center;
+  transition: var(--transition);
+}
+.stat-item:hover {
+  background: rgba(176,107,255,0.15);
+  border-color: rgba(176,107,255,0.3);
+  box-shadow: 0 0 15px rgba(176,107,255,0.2);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--sakura);
+  line-height: 1;
+  font-family: var(--font-mono);
+  text-shadow: 0 0 15px var(--sakura-glow);
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+/* ── Quote Card ── */
+.quote-card {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(176,107,255,0.1), rgba(255,110,176,0.08));
+  border: 1px solid rgba(255,110,176,0.2);
+}
+
+.quote-emoji {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  filter: drop-shadow(0 0 10px rgba(255,110,176,0.6));
+}
+.quote-text {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.6;
+  font-family: var(--font-accent);
+}
+
+/* ── Tomato Count ── */
+.tomato-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 32px;
+}
+.tomato-icon {
+  font-size: 1.5rem;
+  animation: tomatoPop 0.4s var(--transition-bounce);
+  filter: drop-shadow(0 0 6px rgba(255,110,176,0.7));
+}
+@keyframes tomatoPop {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ── Confetti ── */
+.confetti-burst {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+}
+.confetti-piece {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: confettiFly 2.5s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.08s);
+  opacity: 0;
+}
+@keyframes confettiFly {
+  0%   { opacity: 1; transform: translate(0, 0) scale(0) rotate(0deg); }
+  20%  { opacity: 1; transform: translate(calc(cos(calc(var(--i) * 45deg)) * 80px), calc(sin(calc(var(--i) * 45deg)) * 80px)) scale(1.5) rotate(180deg); }
+  100% { opacity: 0; transform: translate(calc(cos(calc(var(--i) * 45deg)) * 220px), calc(sin(calc(var(--i) * 45deg)) * 220px + 120px)) scale(0.5) rotate(540deg); }
+}
+
+@media (max-width: 900px) {
+  .pomodoro-layout { grid-template-columns: 1fr; }
+  .pomodoro-side { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .pomodoro-side { grid-template-columns: 1fr; }
+  .timer-ring-wrap { width: 240px; height: 240px; }
+  .timer-display { font-size: 2.4rem; }
+}
